@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<link rel="stylesheet" href="node_modules/@fontsource/black-han-sans/index.css">
+<link rel="stylesheet" href="node_modules/@fontsource/jua/index.css">
+<link rel="stylesheet" href="node_modules/@fontsource/do-hyeon/index.css">
+<link rel="stylesheet" href="node_modules/@fontsource/gowun-dodum/index.css">
+<link rel="stylesheet" href="node_modules/@fontsource/noto-sans-kr/400.css">
+<link rel="stylesheet" href="node_modules/@fontsource/noto-sans-kr/700.css">
+<link rel="stylesheet" href="node_modules/@fontsource/noto-sans-kr/900.css">
+<script src="node_modules/gsap/dist/gsap.min.js"></script>
+<style>
+:root{--navy:#0B1A3A;--navy2:#13285A;--mint:#2EE59D;--yellow:#FFD23F;--coral:#FF6B5B;--sky:#5BC0FF;--white:#FFFDF7;}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--navy);font-family:'Noto Sans KR',sans-serif;color:var(--white)}
+.scene{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+.abs{position:absolute}
+.bhs{font-family:'Black Han Sans'} .jua{font-family:'Jua'} .dh{font-family:'Do Hyeon'} .gd{font-family:'Gowun Dodum'}
+.ch{display:inline-block;white-space:pre}
+.grid{position:absolute;inset:-200px;background-image:linear-gradient(rgba(91,192,255,.09) 2px,transparent 2px),linear-gradient(90deg,rgba(91,192,255,.09) 2px,transparent 2px);background-size:80px 80px}
+.center{left:0;right:0;text-align:center}
+.photo{position:absolute;border:14px solid #fff;border-bottom-width:14px;box-shadow:0 30px 60px rgba(0,0,0,.45);background:#fff;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.pill{display:inline-block;padding:10px 30px;border-radius:999px}
+.dot{position:absolute;border-radius:50%}
+</style></head><body>
+
+<!-- ===== S1 HOOK ===== -->
+<div class="scene" id="s1">
+  <div class="grid" id="s1grid"></div>
+  <div class="dot" id="s1blob" style="width:900px;height:900px;left:1300px;top:-300px;background:radial-gradient(circle,rgba(46,229,157,.35),transparent 65%)"></div>
+  <div class="abs dh" id="s1a" style="left:180px;top:200px;font-size:64px;color:var(--sky)">2022 개정 교육과정,</div>
+  <div class="abs gd" id="s1b" style="left:180px;top:290px;font-size:56px">확대되는 <b style="color:var(--mint)">정보·AI 수업</b></div>
+  <div class="abs bhs" id="s1c" style="left:170px;top:420px;font-size:250px;line-height:1;color:var(--yellow)">코딩 수업,</div>
+  <div class="abs jua" id="s1d" style="left:180px;top:720px;font-size:110px;line-height:1.1"></div>
+  <div class="abs bhs" id="s1q" style="left:1560px;top:330px;font-size:520px;color:var(--coral);line-height:1">?</div>
+</div>
+
+<!-- ===== S2 TITLE ===== -->
+<div class="scene" id="s2" style="background:var(--yellow)">
+  <div class="abs" id="s2bar" style="left:0;top:0;width:100%;height:100%;background:var(--navy)"></div>
+  <div class="abs dot" id="s2c1" style="width:520px;height:520px;left:1560px;top:780px;background:var(--mint)"></div>
+  <div class="abs dot" id="s2c2" style="width:300px;height:300px;left:1700px;top:-90px;background:var(--coral)"></div>
+  <div class="abs" id="s2tag" style="left:150px;top:120px;font-size:40px;font-weight:700;color:var(--navy)"><span class="pill" style="background:var(--navy);color:var(--yellow)">학교자율시간 '대흘꿈길' 사례로 배우는</span></div>
+  <div class="abs jua" id="s2l1" style="left:150px;top:230px;font-size:132px;color:var(--navy);line-height:1">생각을 키우고</div>
+  <div class="abs jua" id="s2l2" style="left:150px;top:380px;font-size:132px;color:var(--navy);line-height:1">가치를 더하는</div>
+  <div class="abs bhs" id="s2l3" style="left:140px;top:520px;font-size:300px;color:var(--navy);line-height:1">코딩교육</div>
+  <div class="abs" id="s2ul" style="left:150px;top:830px;width:1120px;height:26px;background:var(--coral);transform-origin:left"></div>
+  <div class="abs dh" id="s2sub" style="left:150px;top:885px;font-size:62px;color:var(--navy)">디자인 씽킹 <span style="color:var(--coral)">×</span> 마이크로비트 활용 수업</div>
+  <div class="abs" id="s2badge" style="left:1420px;top:330px;width:380px;height:380px;border-radius:50%;background:var(--navy);color:var(--yellow);text-align:center;padding-top:72px">
+    <div class="dh" style="font-size:52px;color:var(--white)">연수일</div>
+    <div class="bhs" style="font-size:150px;line-height:1.05">1/21</div>
+    <div class="dh" style="font-size:46px;color:var(--mint)">하루 7차시</div>
+  </div>
+</div>
+
+<!-- ===== S3 SHOWCASE ===== -->
+<div class="scene" id="s3" style="background:#101d3d">
+  <div class="grid" id="s3grid" style="opacity:.6"></div>
+  <div class="abs center jua" id="s3h1" style="top:60px;font-size:78px">아이들이 직접 <span style="color:var(--mint)">공감</span>하고, <span style="color:var(--yellow)">코딩</span>하고, <span style="color:var(--coral)">만들었습니다</span></div>
+  <div class="photo" id="p1" style="width:420px;height:560px;left:150px;top:260px"><img src="img/led.jpg"></div>
+  <div class="photo" id="p2" style="width:420px;height:560px;left:560px;top:300px"><img src="img/poster_bird.jpg"></div>
+  <div class="photo" id="p3" style="width:620px;height:465px;left:950px;top:250px"><img src="img/proto_farm.jpg"></div>
+  <div class="photo" id="p4" style="width:400px;height:533px;left:1420px;top:380px"><img src="img/poster_shade.jpg"></div>
+  <!-- spotlight caption -->
+  <div class="abs" id="s3cap" style="left:1010px;top:250px;width:820px">
+    <div class="dh" id="s3capk" style="font-size:44px;color:var(--mint)">SDG 15 · 육상생태계 보호</div>
+    <div class="bhs" id="s3capt" style="font-size:96px;line-height:1.15;margin-top:12px">창문에 부딪히는<br>새를 지켜라!</div>
+    <div class="gd" id="s3capd" style="font-size:42px;line-height:1.5;margin-top:26px;color:#d9e4ff">새가 다가오면 LED 무늬가 켜지고<br>스피커가 소리를 내는 창문</div>
+  </div>
+  <div class="photo" id="p3b" style="width:820px;height:615px;left:1000px;top:130px;opacity:0"><img src="img/proto_farm.jpg"></div>
+  <div class="photo" id="p4b" style="width:330px;height:440px;left:900px;top:580px;opacity:0"><img src="img/poster_shade.jpg"></div>
+  <div class="abs" id="s3cap2" style="left:90px;top:250px;width:880px;opacity:0">
+    <div class="dh" style="font-size:44px;color:var(--yellow)">온도 센서 · 스피커 · 모터</div>
+    <div class="bhs" style="font-size:84px;line-height:1.15;margin-top:12px">뜨거운 햇볕 아래<br>일하는 사람에게 '그늘'</div>
+    <div class="gd" style="font-size:42px;line-height:1.5;margin-top:26px;color:#d9e4ff">온도가 오르면 그늘막이 펼쳐지고<br>소리로 쉬라고 알려 주는 장치</div>
+  </div>
+</div>
+
+<!-- ===== S4 DESIGN THINKING ===== -->
+<div class="scene" id="s4" style="background:var(--white);color:var(--navy)">
+  <div class="abs center dh" id="s4k" style="top:110px;font-size:56px;color:var(--coral)">디자인 씽킹 + SDGs</div>
+  <div class="abs center bhs" id="s4h" style="top:180px;font-size:120px;line-height:1.1">문제를 <span style="background:var(--yellow);padding:0 18px">발견</span>하는 코딩 수업</div>
+  <div class="abs" id="s4line" style="left:300px;top:597px;width:1320px;height:10px;background:var(--navy);transform-origin:left"></div>
+  <div id="s4nodes"></div>
+  <div class="abs center" id="s4hmw" style="top:850px;font-size:54px">
+    <span class="pill jua" style="background:var(--navy);color:var(--white);padding:18px 46px"><span style="color:var(--mint)">HMW</span> <span id="s4type"></span><span id="s4cur" style="color:var(--yellow)">|</span></span>
+  </div>
+</div>
+
+<!-- ===== S5 CURRICULUM ===== -->
+<div class="scene" id="s5" style="background:var(--navy)">
+  <div class="grid" style="opacity:.5"></div>
+  <div class="abs" id="s5h" style="left:120px;top:70px">
+    <span class="dh" style="font-size:52px;color:var(--sky)">09:00 → 16:40</span>
+    <span class="bhs" style="font-size:96px;margin-left:24px">하루, <span style="color:var(--yellow)">7차시</span>로 완성</span>
+  </div>
+  <div id="s5cards"></div>
+</div>
+
+<!-- ===== S6 PROJECTS ===== -->
+<div class="scene" id="s6" style="background:#0E2348">
+  <div class="abs bhs" id="s6num" style="left:110px;top:60px;font-size:300px;line-height:1;color:var(--mint)">4</div>
+  <div class="abs" id="s6h" style="left:330px;top:110px">
+    <div class="dh" style="font-size:50px;color:var(--sky)">입력 → 처리 → 출력, 블록 코딩으로</div>
+    <div class="jua" style="font-size:100px;line-height:1.1">바로 쓰는 수업 프로젝트</div>
+  </div>
+  <div class="abs" id="t1" style="left:110px;top:400px;width:840px;height:300px;border-radius:28px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.4)">
+    <img src="img/pdf_turtle.jpg" style="width:100%;height:100%;object-fit:cover;object-position:center top;transform-origin:70% top">
+  </div>
+  <div class="abs" id="t2" style="left:970px;top:400px;width:840px;height:300px;border-radius:28px;background:var(--yellow);color:var(--navy);padding:46px 56px;box-shadow:0 20px 50px rgba(0,0,0,.4)">
+    <div class="dh" style="font-size:44px;opacity:.75">PROJECT 2</div>
+    <div class="bhs" style="font-size:92px;line-height:1.1">공부하고 싶은 교실</div>
+  </div>
+  <div class="abs" id="t3" style="left:110px;top:720px;width:840px;height:300px;border-radius:28px;overflow:hidden;background:#fff;box-shadow:0 20px 50px rgba(0,0,0,.4)">
+    <img id="t3img" src="img/pdf_safe.jpg" style="position:absolute;left:0;top:0;width:100%">
+    <div class="abs" style="left:0;right:0;bottom:0;height:170px;background:linear-gradient(rgba(11,26,58,0),rgba(11,26,58,.97) 55%)"></div>
+    <div class="abs bhs" style="left:40px;bottom:18px;font-size:70px;color:#fff">안전한 일터 만들기</div>
+  </div>
+  <div class="abs" id="t4" style="left:970px;top:720px;width:840px;height:300px;border-radius:28px;background:var(--coral);padding:46px 56px;box-shadow:0 20px 50px rgba(0,0,0,.4)">
+    <div class="dh" style="font-size:44px;opacity:.85">PROJECT 4</div>
+    <div class="bhs" style="font-size:108px;line-height:1.1">산불 감지하기</div>
+  </div>
+</div>
+
+<!-- ===== S7 BENEFITS ===== -->
+<div class="scene" id="s7" style="background:var(--mint);color:var(--navy)">
+  <div class="abs dot" id="s7ring" style="width:1400px;height:1400px;left:260px;top:-160px;border:60px solid rgba(255,255,255,.35)"></div>
+  <div class="abs center gd" id="s7a" style="top:150px;font-size:60px;font-weight:700">수강하시는 모든 선생님께</div>
+  <div class="abs center bhs" id="s7b" style="top:250px;font-size:190px;line-height:1">마이크로비트</div>
+  <div class="abs center bhs" id="s7c" style="top:450px;font-size:150px;line-height:1">+ 확장키트</div>
+  <div class="abs bhs" id="s7stamp" style="left:1560px;top:140px;width:300px;height:300px;border-radius:50%;background:var(--coral);color:#fff;font-size:108px;text-align:center;line-height:300px;box-shadow:0 16px 40px rgba(0,0,0,.25)">제공!</div>
+  <div class="abs center" id="s7d" style="top:720px">
+    <div class="jua" style="font-size:72px">개발한 수업자료도 <span style="background:var(--navy);color:var(--yellow);padding:0 20px;border-radius:14px">모두 공유</span>합니다</div>
+    <div class="dh" id="s7link" style="margin-top:36px;font-size:46px"><span class="pill" style="background:#fff;padding:14px 40px">padlet.com/gtranu/2027_swedu</span></div>
+  </div>
+</div>
+
+<!-- ===== S8 CTA ===== -->
+<div class="scene" id="s8" style="background:var(--navy)">
+  <div class="grid" id="s8grid"></div>
+  <div class="dot" id="s8glow" style="width:1300px;height:1300px;left:310px;top:-110px;background:radial-gradient(circle,rgba(255,210,63,.28),transparent 62%)"></div>
+  <div class="abs center gd" id="s8a" style="top:110px;font-size:62px">나의 교실에 코딩 수업을 가져오는 하루</div>
+  <div class="abs center bhs" id="s8b" style="top:200px;font-size:330px;line-height:1;color:var(--yellow)">1월 21일</div>
+  <div class="abs center jua" id="s8c" style="top:560px;font-size:76px">생각을 키우고 가치를 더하는 코딩교육</div>
+  <div class="abs center dh" id="s8d" style="top:665px;font-size:48px;color:var(--sky)">강사 김태훈 (대흘초등학교)</div>
+  <div class="abs center" id="s8e" style="top:790px"><span class="pill bhs" id="s8btn" style="display:inline-block;background:var(--coral);font-size:92px;padding:24px 90px;box-shadow:0 14px 0 #b8402f">지금 신청하세요</span></div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+function split(el,text){el.innerHTML='';return [...text].map(c=>{const s=document.createElement('span');s.className='ch';s.textContent=c;el.appendChild(s);return s;});}
+const tl=gsap.timeline({paused:true});
+const show=(id,t)=>tl.set(id,{visibility:'visible'},t);
+const hide=(id,t)=>tl.set(id,{visibility:'hidden'},t);
+
+/* S1 0-6.2 */
+show('#s1',0);
+tl.fromTo('#s1grid',{x:0,y:0},{x:-160,y:-80,duration:6.5,ease:'none'},0);
+tl.fromTo('#s1blob',{scale:.6},{scale:1.2,duration:6.5,ease:'none'},0);
+tl.from('#s1a',{x:-120,opacity:0,duration:.5,ease:'power3.out'},.2);
+tl.from('#s1b',{x:-120,opacity:0,duration:.5,ease:'power3.out'},.6);
+tl.from('#s1c',{scale:2.6,opacity:0,transformOrigin:'left center',duration:.55,ease:'expo.out'},1.4);
+const qd=split($('#s1d'),'무엇을, 어떻게 가르쳐야 할까요?');
+tl.from(qd,{y:80,opacity:0,rotation:8,duration:.4,stagger:.055,ease:'back.out(2)'},2.2);
+tl.from('#s1q',{scale:0,rotation:-40,duration:.6,ease:'elastic.out(1,.5)'},3.6);
+tl.to('#s1q',{rotation:12,yoyo:true,repeat:3,duration:.3,ease:'sine.inOut'},4.2);
+tl.to(['#s1a','#s1b','#s1c','#s1d','#s1q'],{x:-1900,duration:.5,stagger:.04,ease:'power3.in'},5.6);
+
+/* S2 6.2-13 */
+show('#s2',6.1); hide('#s1',6.4);
+tl.fromTo('#s2bar',{yPercent:0},{yPercent:-100,duration:.55,ease:'power4.inOut'},6.1);
+tl.from('#s2c1',{scale:0,duration:.8,ease:'back.out(1.6)'},6.5);
+tl.from('#s2c2',{scale:0,duration:.8,ease:'back.out(1.6)'},6.6);
+tl.from('#s2tag',{y:-40,opacity:0,duration:.4},6.6);
+tl.from(split($('#s2l1'),'생각을 키우고'),{y:120,opacity:0,duration:.45,stagger:.05,ease:'back.out(1.8)'},6.8);
+tl.from(split($('#s2l2'),'가치를 더하는'),{y:120,opacity:0,duration:.45,stagger:.05,ease:'back.out(1.8)'},7.3);
+tl.from(split($('#s2l3'),'코딩교육'),{scale:3,opacity:0,duration:.5,stagger:.09,ease:'expo.out'},7.9);
+tl.from('#s2ul',{scaleX:0,duration:.5,ease:'power3.out'},8.5);
+tl.from('#s2sub',{x:-80,opacity:0,duration:.5,ease:'power3.out'},8.8);
+tl.from('#s2badge',{scale:0,rotation:-200,duration:.9,ease:'back.out(1.4)'},9.3);
+tl.to('#s2badge',{scale:1.07,yoyo:true,repeat:3,duration:.3},10.4);
+tl.to('#s2c1',{x:120,y:-60,duration:6,ease:'none'},6.6);
+tl.to('#s2',{clipPath:'circle(0% at 50% 50%)',duration:.6,ease:'power3.in'},12.4);
+
+/* S3 13-24.5 */
+show('#s3',12.4); gsap.set('#s2',{clipPath:'circle(150% at 50% 50%)'});
+tl.fromTo('#s3grid',{y:0},{y:-200,duration:12,ease:'none'},12.4);
+tl.from('#s3h1',{y:-60,opacity:0,duration:.5,ease:'power3.out'},12.9);
+const ps=['#p1','#p2','#p3','#p4'], rots=[-8,5,-4,7], fromX=[-900,-400,700,900], fromY=[300,800,-700,600];
+ps.forEach((p,i)=>tl.fromTo(p,{x:fromX[i],y:fromY[i],rotation:rots[i]*5,opacity:0},{x:0,y:0,rotation:rots[i],opacity:1,duration:.6,ease:'power3.out'},13.1+i*.28));
+tl.to(ps,{y:'-=14',duration:1.2,yoyo:true,repeat:1,ease:'sine.inOut',stagger:.15},14.4);
+/* spotlight 1: bird */
+tl.to('#s3h1',{opacity:0,y:-40,duration:.3},16.4);
+tl.to(['#p3','#p4'],{x:1200,opacity:0,duration:.5,ease:'power3.in'},16.4);
+tl.to('#p1',{left:110,top:170,width:440,height:587,rotation:-4,duration:.7,ease:'power3.inOut'},16.5);
+tl.to('#p2',{left:500,top:290,width:480,height:640,rotation:4,duration:.7,ease:'power3.inOut'},16.6);
+tl.from('#s3capk',{x:100,opacity:0,duration:.4},17.1);
+tl.from('#s3capt',{x:140,opacity:0,duration:.5,ease:'power3.out'},17.25);
+tl.from('#s3capd',{y:40,opacity:0,duration:.5},17.6);
+tl.to('#p1 img',{scale:1.15,duration:3.5,ease:'none'},17);
+/* spotlight 2: shade */
+tl.to('#s3cap',{x:900,opacity:0,duration:.4,ease:'power3.in'},20.4);
+tl.to(['#p1','#p2'],{x:-1300,opacity:0,duration:.5,ease:'power3.in'},20.4);
+tl.fromTo('#s3cap2',{x:-200,opacity:0},{x:0,opacity:1,duration:.5,ease:'power3.out'},21.1);
+tl.fromTo('#p3b',{rotation:3,x:800,opacity:0},{x:0,opacity:1,duration:.6,ease:'power3.out'},20.8);
+tl.fromTo('#p4b',{rotation:-6,y:600,opacity:0},{y:0,opacity:1,duration:.6,ease:'back.out(1.4)'},21.3);
+tl.to('#p3b img',{scale:1.12,duration:3.2,ease:'none'},21);
+tl.to('#s3',{yPercent:-100,duration:.6,ease:'power4.in'},24.2);
+
+/* S4 24.8-31.8 */
+show('#s4',24.2); hide('#s3',24.85);
+tl.from('#s4',{yPercent:100,duration:.6,ease:'power4.in'},24.2);
+const steps=[['공감','#FF6B5B'],['문제 정의','#FFB020'],['아이디어','#2EC98A'],['프로토타입','#3BA4F5'],['테스트·공유','#7A5CFA']];
+const nodes=$('#s4nodes');
+steps.forEach((s,i)=>{const d=document.createElement('div');d.className='abs';d.style.cssText=`left:${300+i*330-110}px;top:492px;width:220px;height:220px;border-radius:50%;background:${s[1]};color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 14px 30px rgba(11,26,58,.25)`;
+ d.innerHTML=`<div class="bhs" style="font-size:66px;line-height:1">${i+1}</div><div class="dh" style="font-size:${s[0].length>4?38:44}px;margin-top:6px">${s[0]}</div>`;nodes.appendChild(d);});
+tl.from('#s4k',{y:-30,opacity:0,duration:.4},24.9);
+tl.from('#s4h',{scale:.6,opacity:0,duration:.5,ease:'back.out(1.6)'},25.1);
+tl.from('#s4line',{scaleX:0,duration:2.0,ease:'none'},25.7);
+tl.from([...nodes.children],{scale:0,rotation:-90,duration:.45,stagger:.42,ease:'back.out(2)'},25.6);
+tl.from('#s4hmw',{y:60,opacity:0,duration:.4},27.9);
+const hm='우리가 어떻게 하면 새들을 보호할 수 있을까?'; const ty={n:0};
+tl.to(ty,{n:hm.length,duration:1.8,ease:'none',onUpdate:()=>{$('#s4type').textContent=hm.slice(0,Math.round(ty.n));}},28.2);
+tl.to('#s4cur',{opacity:0,repeat:7,yoyo:true,duration:.2,ease:'steps(1)'},28.2);
+tl.to([...nodes.children],{y:-20,duration:.25,yoyo:true,repeat:1,stagger:.1},30.1);
+tl.to('#s4',{x:-1920,duration:.55,ease:'power4.in'},31.4);
+
+/* S5 31.4-45.5 */
+show('#s5',31.4); hide('#s4',32);
+tl.from('#s5',{x:1920,duration:.55,ease:'power4.in'},31.4);
+const cards=[
+ ['09:00','1차시','이론','#5BC0FF','정보교육과<br>디자인 씽킹',['2022 개정 교육과정과 정보·AI 수업','SDGs 연계 수업 사례','나의 교실에 코딩 수업 가져오기']],
+ ['10:30','2–3차시','실습','#FF6B5B','공감하고<br>문제 정의하기',['팀 구성, 공감으로 문제 발견','마법의 HMW 질문','모두를 위한 엘리베이터 디자인']],
+ ['13:10','4–5차시','실습','#FFD23F','마이크로비트<br>코딩 실습',['MakeCode 블록 코딩 익히기','의사코드 활용하기','입력-처리-출력 코드 완성']],
+ ['15:00','6–7차시','실습','#2EE59D','프로토타입<br>만들기와 공유',['문제 해결 아이디어 내기','페이퍼 → 실제 산출물 완성','발표와 우리 반 적용 방안']]];
+const wrap=$('#s5cards');
+cards.forEach((c,i)=>{const d=document.createElement('div');d.className='abs card';d.style.cssText=`left:${120+i*430}px;top:250px;width:400px;height:760px;border-radius:30px;background:#16306a;border-top:16px solid ${c[3]};padding:34px 32px;`;
+ d.innerHTML=`<div class="dh" style="font-size:40px;color:${c[3]}">${c[0]}</div>
+ <div style="display:flex;gap:10px;margin-top:8px"><span class="pill dh" style="background:${c[3]};color:#0B1A3A;font-size:34px;padding:4px 20px">${c[1]}</span><span class="pill dh" style="border:3px solid ${c[3]};color:${c[3]};font-size:34px;padding:2px 18px">${c[2]}</span></div>
+ <div class="bhs" style="font-size:62px;line-height:1.15;margin-top:30px">${c[4]}</div>
+ <div class="list" style="margin-top:34px">${c[5].map(t=>`<div class="gd li" style="font-size:31px;line-height:1.35;margin-bottom:20px;padding-left:28px;position:relative;color:#dfe8ff"><span style="position:absolute;left:0;color:${c[3]}">●</span>${t}</div>`).join('')}</div>`;
+ wrap.appendChild(d);});
+const cardEls=[...wrap.children];
+tl.from('#s5h',{y:-60,opacity:0,duration:.5,ease:'power3.out'},31.9);
+tl.from(cardEls,{y:900,rotation:(i)=>[-8,4,-4,8][i],duration:.7,stagger:.18,ease:'power3.out'},32.2);
+cardEls.forEach((el,i)=>{
+  const t0=33.8+i*2.75;
+  tl.to(el,{scale:1.06,y:-24,boxShadow:'0 30px 60px rgba(0,0,0,.5)',background:'#1d3c82',duration:.35,ease:'power2.out'},t0);
+  tl.from(el.querySelectorAll('.li'),{x:-40,opacity:0,duration:.35,stagger:.2},t0+.1);
+  tl.to(cardEls.filter((_,j)=>j!==i),{opacity:.45,duration:.3},t0);
+  tl.to(el,{opacity:1,duration:.3},t0);
+  tl.to(el,{scale:1,y:0,boxShadow:'0 0 0 rgba(0,0,0,0)',background:'#16306a',duration:.3},t0+2.55);
+});
+tl.to(cardEls,{opacity:1,duration:.3},44.8);
+tl.to('#s5',{scale:.2,rotation:8,opacity:0,duration:.55,ease:'power3.in'},45.4);
+
+/* S6 45.6-54.6 */
+show('#s6',45.5); hide('#s5',46);
+tl.from('#s6',{opacity:0,duration:.3},45.5);
+tl.from('#s6num',{scale:4,opacity:0,duration:.6,ease:'expo.out'},45.7);
+tl.from('#s6h',{x:120,opacity:0,duration:.5,ease:'power3.out'},46.1);
+tl.from('#t1',{x:-1100,rotation:-10,duration:.6,ease:'power3.out'},46.7);
+tl.from('#t2',{x:1100,rotation:10,duration:.6,ease:'power3.out'},47.1);
+tl.from('#t3',{y:700,duration:.6,ease:'power3.out'},47.5);
+tl.from('#t4',{rotationX:90,transformPerspective:900,transformOrigin:'center top',duration:.7,ease:'back.out(1.6)'},47.9);
+tl.fromTo('#t3img',{y:-60},{y:-430,duration:6,ease:'none'},47.5);
+tl.to('#t1 img',{scale:1.15,duration:7,ease:'none'},46.7);
+const tiles=['#t1','#t2','#t3','#t4'];
+tiles.forEach((t,i)=>tl.to(t,{scale:1.05,duration:.3,yoyo:true,repeat:1,ease:'power2.out'},49.2+i*.6));
+tl.to('#s6num',{rotation:360,duration:.8,ease:'power2.inOut'},52);
+tl.to('#s6',{clipPath:'inset(0 0 0 100%)',duration:.55,ease:'power3.in'},54.2);
+
+/* S7 54.2-62.4 */
+show('#s7',54.2); gsap.set('#s6',{clipPath:'inset(0 0 0 0%)'});
+tl.from('#s7',{clipPath:'inset(0 100% 0 0)',duration:.55,ease:'power3.in'},54.2);
+hide('#s6',54.8);
+tl.fromTo('#s7ring',{scale:.3,rotation:0},{scale:1.1,rotation:40,duration:8,ease:'none'},54.4);
+tl.from('#s7a',{y:-40,opacity:0,duration:.4},54.9);
+tl.from(split($('#s7b'),'마이크로비트'),{y:-300,opacity:0,duration:.5,stagger:.06,ease:'bounce.out'},55.2);
+tl.from('#s7c',{scale:0,duration:.5,ease:'back.out(2)'},56.1);
+tl.from('#s7stamp',{scale:4,rotation:-30,opacity:0,duration:.35,ease:'power4.in'},56.8);
+tl.to('#s7',{x:10,duration:.05,yoyo:true,repeat:5},57.15);
+tl.to('#s7stamp',{rotation:-12,duration:.3},57.2);
+tl.from('#s7d > div:first-child',{y:80,opacity:0,duration:.5,ease:'power3.out'},58.2);
+tl.from('#s7link',{scale:.5,opacity:0,duration:.5,ease:'back.out(2)'},58.9);
+tl.to('#s7link',{scale:1.06,yoyo:true,repeat:3,duration:.3},59.8);
+tl.to('#s7',{opacity:0,duration:.5},62);
+
+/* S8 62-70 */
+show('#s8',62); hide('#s7',62.5);
+tl.from('#s8',{opacity:0,duration:.5},62);
+tl.fromTo('#s8grid',{y:0},{y:-160,duration:8,ease:'none'},62);
+tl.fromTo('#s8glow',{scale:.5,opacity:0},{scale:1,opacity:1,duration:2,ease:'power2.out'},62.2);
+tl.from('#s8a',{y:-40,opacity:0,duration:.5},62.4);
+tl.from(split($('#s8b'),'1월 21일'),{scale:0,rotation:()=>gsap.utils.random(-40,40),duration:.6,stagger:.08,ease:'back.out(2.2)'},62.8);
+tl.from('#s8c',{y:50,opacity:0,duration:.5,ease:'power3.out'},63.8);
+tl.from('#s8d',{opacity:0,duration:.5},64.3);
+tl.from('#s8e',{y:200,opacity:0,duration:.6,ease:'back.out(1.6)'},64.8);
+tl.to('#s8btn',{scale:1.08,yoyo:true,repeat:5,duration:.42,ease:'sine.inOut'},65.6);
+tl.to({},{duration:.01},70);
+window.DUR=70;
+window.seek=t=>{tl.seek(t,false);};
+document.fonts.ready.then(()=>{window.READY=true;});
+</script>
+</body></html>
